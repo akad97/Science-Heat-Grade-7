@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 1 Heat</title>
+<meta name="claude:search" content="An interactive Grade 7 (MYP 2) physics course on heat, in English and French. A learner works through ten lessons with animated simulations, simulated situations, self-marking exercises and quizzes, from particles and temperature scales to conduction, convection, radiation, specific heat capacity and thermal expansion. Looks like a warm red and ice blue lab with a thermometer as its menu. Also: e-learning module, science courseware, virtual lab.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1115);--pan:light-dark(#fff3ee,#2a1a20);--ink:light-dark(#2b1420,#fdeee8);--mut:light-dark(#6d5059,#cdb0b3);--line:light-dark(#ecd5cd,#4b323a);--hot:#ff4b2b;--ice:#bdeaf4;--sun:#ffd23f;--deep:light-dark(#0b5a6b,#8bdcea);--ok:light-dark(#0a6b4d,#7fe0b8);--no:light-dark(#b3240b,#ff9d86);--dark:#2b1420}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(23px,3vw,30px)}h3{font-size:19px}
+p{margin:0}a{color:inherit}ul,ol{margin:0;padding-inline-start:1.3em}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:9px 22px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn:hover{opacity:.86}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:6px}
+.brand{font-weight:700;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--hot);box-shadow:inset 4px 4px 0 #ff8d75}
+.lang{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;padding:0 14px;min-height:40px;font-weight:600}.lang [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#nav{display:flex;overflow-x:auto;gap:3px;padding-bottom:8px;scrollbar-width:thin}
+#nav a{flex:1 0 auto;min-width:78px;text-decoration:none;font-size:13px;line-height:1.2;padding:6px 8px 0;min-height:44px;display:flex;flex-direction:column;justify-content:space-between;color:var(--mut)}
+#nav a b{color:var(--ink);font-size:15px}
+#nav a s{display:block;height:8px;margin-top:5px;background:linear-gradient(90deg,var(--hot) var(--p),var(--line) var(--p));text-decoration:none}
+#nav a:first-child s{border-radius:9px 0 0 9px}#nav a:last-child s{border-radius:0 9px 9px 0}
+#nav a[aria-current]{background:var(--pan);border-radius:10px 10px 0 0;color:var(--ink)}
+</style>
+<header><div class="w bar"><a class="brand" href="#home"><i></i><span id="brand">Unit 1: Heat</span></a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div></div>
+<nav class="w" id="nav" aria-label="Chapters"></nav></header>
+<style>
+/* hero */
+.hero{position:relative;color:var(--dark);background:var(--ice)}
+.hero canvas{display:block;width:100%;height:clamp(430px,62vh,560px)}
+.hero .top{position:absolute;inset:clamp(18px,3vw,36px) 0 auto;pointer-events:none}.hero h1+p{margin-top:8px;max-width:34em;font-weight:500}
+.hero .ct{position:absolute;inset:auto 0 0;padding-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,8vw,120px)}
+.hero label{font-weight:600;font-size:15px;display:block}
+.hero input{accent-color:var(--dark)}
+.state{background:var(--dark);color:#fff;padding-block:14px}.state .w{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.state p{font-weight:500}.state .btn{background:var(--sun);color:var(--dark)}
+/* home */
+.sec{padding-block:clamp(28px,4vw,52px)}
+.chap{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.chap a{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;text-decoration:none;background:var(--c);color:var(--dark);border-radius:16px;padding:16px;height:100%}
+.chap a>b{font-size:34px;line-height:1;text-align:center;font-weight:700}.chap a:hover{outline:3px solid var(--ink)}
+.chap h3+span{display:block;font-size:14px;line-height:1.4;margin-top:4px}
+.chap meter,.pm{display:block;height:8px;border-radius:9px;background:#2b142026;margin-top:9px;overflow:hidden}.pm u{display:block;height:100%;background:var(--dark)}
+/* lesson */
+.lh{background:var(--c);color:var(--dark);padding-block:clamp(22px,3vw,40px) 0}
+.lh p{max-width:60ch;margin-top:10px}
+.tabs{display:flex;gap:4px;margin-top:22px}
+.tabs a{text-decoration:none;font-weight:600;padding:11px 18px;border-radius:12px 12px 0 0;background:#ffffff66;min-height:44px}
+.tabs [aria-current]{background:var(--bg);color:var(--ink)}
+.les{display:grid;gap:18px;padding-block:32px 48px}
+.les>*{max-width:68ch}.les>.wide{max-width:none}
+.les>h2{margin-top:22px}.les>h3{margin-top:6px}
+.def{background:var(--ice);color:var(--dark);border-radius:16px;padding:18px 22px;font-size:19px;line-height:1.45;font-weight:500}
+.def.bad{background:var(--sun)}
+.fm{background:var(--dark);color:#fff;border-radius:16px;padding:20px 24px;font-size:clamp(24px,4vw,36px);font-weight:600;text-align:center}
+.flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.flow li{background:var(--pan);border-radius:12px;padding:12px 16px;flex:1 1 150px;position:relative;font-weight:500}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;border-bottom:2px solid var(--ink)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:9px 6px}}
+.obj{background:var(--pan);border-radius:16px;padding:18px 22px}
+/* sim */
+.sim{background:#2b1420;color:#fff;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);color-scheme:dark}
+.sim .st{position:relative;min-height:clamp(300px,44vw,400px)}.sim canvas{position:absolute;inset:0;width:100%;height:100%}.hd{display:flex;gap:10px;justify-content:space-between;align-items:start}
+.sim .pp{flex:none;margin:-8px -6px 0 0;background:none;border:2px solid #7c5466;border-radius:99px;padding:0 14px;font-size:14px;color:#fff}
+.sim .sd{padding:20px;display:grid;gap:14px;align-content:start;background:#3a1d2b}
+.sim .sd>p{font-size:15px;line-height:1.5;color:#f3dcd6}
+.sim label{display:grid;gap:2px;font-size:15px;font-weight:500}.sim label span{display:flex;justify-content:space-between;gap:10px}.sim output{color:var(--sun);white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--sun);margin:0}
+.sim select{background:#2b1420;border:2px solid #7c5466;border-radius:10px;padding:0 10px;width:100%;color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:2px solid #7c5466;background:none;border-radius:99px;padding:0 14px;font-size:14px;font-weight:500;color:#fff}
+.seg [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2b1420}
+.rd{background:#2b1420;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5}.rd b{color:var(--sun)}
+.sim :focus-visible{outline-color:#8bdcea}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+/* exercises */
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px;align-items:start}
+.ex{background:var(--pan);border-radius:16px;padding:16px 18px;display:grid;gap:11px;border:2px solid transparent}
+.ex.ok{border-color:var(--ok)}.ex.no{border-color:var(--no)}
+.ex .q{font-weight:500}.ex .q small{color:var(--mut);font-size:14px;margin-inline-end:7px}
+.ex input[type=text],.ex textarea{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;width:100%}
+.ex .q input[type=text]{width:9.5em;max-width:100%;display:inline-block;margin:2px 4px;font-weight:600}
+.ex textarea{min-height:76px;resize:vertical;display:block}
+.ans{display:flex;gap:8px;align-items:center}.ans input{max-width:210px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op button,.ch button{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 15px;text-align:start;font-weight:500}
+.op button:not(:disabled):hover,.ch button:hover{border-color:var(--ink)}.op button:disabled{cursor:default}
+.op .r{border-color:var(--ok);background:light-dark(#d9f5ea,#163f33)}.op .f{border-color:var(--no);background:light-dark(#ffe0d8,#4d2018)}
+.fb{font-size:15px;line-height:1.5}.fb b{color:var(--ok)}.no .fb>b:first-child,.bad>b:first-child{color:var(--no)}
+.fb ol{list-style:none;padding:8px 14px;background:var(--bg);border-radius:10px;margin-top:6px;font-variant-numeric:tabular-nums}
+.lk{background:none;border:0;padding:0 4px;text-decoration:underline;text-underline-offset:3px;font-weight:500;font-size:15px}
+.sb{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:0 16px;font-weight:600}
+.ch{display:flex;flex-wrap:wrap;gap:6px}.ch button{border-radius:99px;font-size:15px}
+/* situation */
+.situ{background:var(--sun);color:#2b1420;border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.situ .op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.situ .op button{background:#fff;border-color:#fff;color:#2b1420;color-scheme:light}.situ .op .r{background:#d9f5ea;border-color:#0a6b4d}.situ .op .f{background:#ffe0d8;border-color:#b3240b}
+.situ .fb{background:#fff;border-radius:12px;padding:14px 16px;font-size:16px}.situ .fb b{color:#0a6b4d}.situ.no .fb>b:first-child,.bad>b:first-child{color:#b3240b}
+/* quiz */
+.quiz{max-width:760px;margin-inline:auto;width:100%;display:grid;gap:18px;padding-block:32px 56px}
+.dots{display:flex;gap:5px}.dots i{flex:1;height:10px;border-radius:9px;background:var(--line)}.dots .r{background:var(--ok)}.dots .f{background:var(--no)}.dots .c{background:var(--sun)}
+.quiz .op{display:grid}.quiz .op button{padding:13px 18px;font-size:17px}
+.score{font-size:clamp(60px,12vw,104px);line-height:1;font-weight:700;color:light-dark(#d9310f,#ff7a5e)}
+.miss{display:grid;gap:12px;padding:0;list-style:none}.miss li{background:var(--pan);border-radius:14px;padding:14px 18px}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:20px}
+.gl div{background:var(--pan);border-radius:16px;padding:16px 18px}.gl i{color:var(--mut);font-style:normal;font-size:15px}
+.gl.hid p{filter:blur(7px)}.gl.hid div:is(:hover,:focus) p{filter:none}
+footer{background:var(--dark);color:#f3dcd6;padding-block:22px;font-size:14px}footer .row{justify-content:space-between}footer .lk{color:#fff}
+.nx{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:20px}
+</style>
+<main id="main" tabindex="-1" style="outline:0"></main>
+<footer><div class="w row"><span id="fnote"></span><span id="freset"></span></div></footer>
+<script src="lessons.js"></script>
+<script src="bank.js"></script>
+<script src="sims.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
